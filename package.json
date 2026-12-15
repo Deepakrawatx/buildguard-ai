@@ -1,23 +1,25 @@
 {
-  "name": "buildguard-ai-v4",
-  "version": "4.0.0",
+  "name": "buildguard-cloud",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node build.js && next dev",
+    "build": "node build.js && next build",
     "start": "next start"
   },
   "dependencies": {
-    "lucide-react": "^0.468.0",
-    "next": "^15.1.4",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "xlsx": "^0.18.5"
-  },
-  "devDependencies": {
-    "@types/node": "^22.10.2",
-    "@types/react": "^19.0.2",
-    "@types/react-dom": "^19.0.2",
-    "typescript": "^5.7.2"
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.1",
+    "esbuild": "0.28.2",
+    "lucide-react": "0.468.0",
+    "next": "16.5.2",
+    "pdfjs-dist": "4.10.38",
+    "postgres": "4.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }
 }

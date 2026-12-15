@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+public/app.js
+public/pdf*.mjs
+public/sample.xlsx
