@@ -1,8 +1,5 @@
 const config = {
   poweredByHeader: false,
-  async rewrites() {
-    return [{ source: "/sample", destination: "/sample.xlsx" }];
-  },
   async headers() {
     return [
       {

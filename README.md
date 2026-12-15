@@ -1,13 +1,12 @@
 # Deploy BuildGuard AI
 
-This is the cloud version of the existing BuildGuard dashboard. It runs on Next.js and stores projects in Supabase PostgreSQL, accounts in Supabase Auth and documents in private Supabase Storage. The Horizon Heights demo and rule-based analyst work without an AI key.
+This is the cloud version of the existing BuildGuard dashboard. It runs on Next.js and stores projects in Supabase PostgreSQL, accounts in Supabase Auth and documents in private Supabase Storage. The rule-based analyst works without an AI key.
 
 ## 1. Extract and upload to GitHub
 
-1. Extract `BuildGuard_AI_Cloud.zip`. Open the folder that contains `package.json`.
+1. Extract `BuildGuard_AI_Clean.zip`. Open the folder that contains `package.json`.
 2. To keep **buildguard-ai.vercel.app**, open your existing BuildGuard project in Vercel and go to **Settings → Git**. Use the repository listed there. Create a branch named `buildguard-cloud` in GitHub.
-3. Put the extracted source at that branch's repository root. The root must contain `package.json`, `package-lock.json`, `app/`, `lib/`, `public/`, `sample/`, `supabase/`, and the other source files. If the branch has an older app, remove obsolete code on that branch, including old API routes or a conflicting `vercel.json`. GitHub Desktop is convenient for replacing the working tree and preserves dotfiles. Commit and push the branch.
-4. For a separate demo URL, create a private GitHub repo and upload the extracted contents to its default branch. Include `.env.example` and `.gitignore`. Keep actual environment values in Vercel.
+3. Put the extracted source at that branch's repository root. The root must contain `package.json`, `package-lock.json`, `app/`, `lib/`, `public/`, `supabase/`, and the other source files. If the branch has an older app, remove obsolete code on that branch, including old API routes or a conflicting `vercel.json`. GitHub Desktop is convenient for replacing the working tree and preserves dotfiles. Commit and push the branch.
 
 ## 2. Configure Supabase
 
@@ -37,7 +36,7 @@ This is the cloud version of the existing BuildGuard dashboard. It runs on Next.
 | `OPENAI_API_KEY` / `OPENAI_MODEL` | Optional. Preserves the existing OpenAI option when Gemini is unset. |
 
 4. Deploy or redeploy after saving the environment variables. A Vercel preview URL can be restricted by Deployment Protection. Use an allowed preview browser session when testing confirmation links.
-5. On the preview, create a company using an email and password, confirm the email, then select **Load sample project**. You should see Horizon Heights and a **40 MT** steel gap. Add a pending PO, approve it, receive a delivery and confirm the stock balance. Upload and download a supporting document. Sign out and sign back in to check persistence.
+5. Select Portfolio → New project, enter a name, choose your Excel workbook and save. Check the imported data and sign back in to confirm persistence.
 6. Test a second company with its own account. Its portfolio starts empty, and its session cannot download the first company's document. After these checks, merge the update into the production branch shown in your Vercel project. Vercel deploys to the same production URL.
 
 ## Accounts, files and existing data

@@ -609,15 +609,6 @@ function App() {
     setState({ ...state, selected: Number(id) });
     go("Overview");
   }
-  function load(sample) {
-    submit(async () => {
-      const buffer = await (await fetch("/sample")).arrayBuffer();
-      const imported = readWorkbook(buffer);
-      imported.BOQ[0].code = "Structural Steel";
-      imported.BOQ[3].code = "Electrical Package";
-      return { action: "create", name: sample, data: imported };
-    });
-  }
   function dialog() {
     const { section, row } = modal;
     const fields = schemas[section];
@@ -707,9 +698,6 @@ function App() {
                     Import Excel workbook (optional)
                     <input name="file" type="file" accept=".xlsx,.xls" />
                   </label>
-                  <a download="Horizon Heights.xlsx" href="/sample">
-                    Download example workbook
-                  </a>
                 </>
               ) : member ? (
                 <>
@@ -873,7 +861,7 @@ function App() {
           {!project && (
             <p>
               {manage
-                ? "Create a project, import a workbook or explore the sample site."
+                ? "Select New project to import your Excel workbook."
                 : "Ask your manager to create a project."}
             </p>
           )}
@@ -882,19 +870,6 @@ function App() {
               <button className="primary" onClick={() => change("Project")}>
                 <Plus />
                 New project
-              </button>
-              <button
-                disabled={busy}
-                onClick={() =>
-                  load(
-                    "Horizon Heights" +
-                      (state.projects.length
-                        ? " " + (state.projects.length + 1)
-                        : ""),
-                  )
-                }
-              >
-                Load sample project
               </button>
             </div>
           )}

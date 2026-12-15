@@ -5,4 +5,3 @@ node_modules/
 !.env.example
 public/app.js
 public/pdf*.mjs
-public/sample.xlsx
